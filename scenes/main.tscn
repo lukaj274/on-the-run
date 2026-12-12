@@ -398,12 +398,12 @@ position = Vector2(1152, 208)
 shape = SubResource("WorldBoundaryShape2D_tefeu")
 
 [node name="Player" parent="." unique_id=2113323448 instance=ExtResource("1_tbgi4")]
-position = Vector2(317, 443)
+position = Vector2(316, 459)
 collision_layer = 3
 collision_mask = 3
 
 [node name="Camera" type="Camera2D" parent="Player" unique_id=1625510205]
-position = Vector2(-317, -443)
+position = Vector2(-316, -459)
 anchor_mode = 0
 
 [node name="DeleteTrigger" type="Area2D" parent="Player" unique_id=2084354947]
@@ -425,7 +425,7 @@ shape = SubResource("WorldBoundaryShape2D_jjgbg")
 offset_left = -161.0
 offset_top = -98.0
 offset_right = 2064.0
-offset_bottom = 50.0
+offset_bottom = 107.0
 color = Color(0, 1, 0.45129466, 1)
 
 [node name="Measuring" type="ColorRect" parent="." unique_id=99450948]
