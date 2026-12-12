@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://beq7goic36d0t" path="res://assets/cozy-town-free/tiles/4x/interior-frames.png" id="3_o6xl0"]
 [ext_resource type="Texture2D" uid="uid://xerws20skg00" path="res://assets/cozy-town-free/tiles/4x/interior-walls.png" id="4_tipki"]
 [ext_resource type="Texture2D" uid="uid://c1211i54li6ok" path="res://assets/cozy-town-free/tiles/4x/town-ground.png" id="5_85g3d"]
+[ext_resource type="PackedScene" uid="uid://cad7b8dp50bfx" path="res://scenes/bench.tscn" id="8_tipki"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qlg0r"]
 texture = ExtResource("2_tefeu")
@@ -372,11 +373,14 @@ normal = Vector2(1, 0)
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_jjgbg"]
 distance = 27.0
 
-[node name="Main" type="Node2D" unique_id=423072156 node_paths=PackedStringArray("original", "player", "ground")]
+[node name="Main" type="Node2D" unique_id=423072156 node_paths=PackedStringArray("original", "player", "ground", "timer", "camera")]
 script = ExtResource("1_o6xl0")
 original = NodePath("Background")
 player = NodePath("Player")
 ground = NodePath("Ground")
+obstacles = Array[PackedScene]([ExtResource("8_tipki")])
+timer = NodePath("SpawnTimer")
+camera = NodePath("Camera")
 
 [node name="Background" type="Node2D" parent="." unique_id=396385676]
 
@@ -401,10 +405,6 @@ shape = SubResource("WorldBoundaryShape2D_tefeu")
 position = Vector2(316, 459)
 collision_layer = 3
 collision_mask = 3
-
-[node name="Camera" type="Camera2D" parent="Player" unique_id=1625510205]
-position = Vector2(-316, -459)
-anchor_mode = 0
 
 [node name="DeleteTrigger" type="Area2D" parent="Player" unique_id=2084354947]
 position = Vector2(-1397, -443)
@@ -434,5 +434,12 @@ offset_top = -159.0
 offset_right = 2151.0
 offset_bottom = -154.0
 
+[node name="SpawnTimer" type="Timer" parent="." unique_id=634297934]
+autostart = true
+
+[node name="Camera" type="Camera2D" parent="." unique_id=1625510205]
+anchor_mode = 0
+
 [connection signal="body_entered" from="Background/DuplicateTrigger" to="." method="_on_duplicate_trigger_body_entered"]
 [connection signal="area_entered" from="Player/DeleteTrigger" to="." method="_on_delete_trigger_area_entered"]
+[connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]

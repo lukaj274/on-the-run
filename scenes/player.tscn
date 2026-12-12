@@ -59,7 +59,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"run",
-"speed": 10.0
+"speed": 20.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6t5aa"]
@@ -73,7 +73,8 @@ metadata/_edit_group_ = true
 sprite_frames = SubResource("SpriteFrames_cvnsp")
 animation = &"run"
 autoplay = "run"
-frame_progress = 0.6170786
+frame = 4
+frame_progress = 0.093252055
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=714098089]
 position = Vector2(-2, 6.5)
