@@ -369,8 +369,11 @@ normal = Vector2(-1, 0)
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_jjgbg"]
 distance = 27.0
 
-[node name="Main" type="Node2D" unique_id=423072156]
+[node name="Main" type="Node2D" unique_id=423072156 node_paths=PackedStringArray("original", "player", "ground")]
 script = ExtResource("1_o6xl0")
+original = NodePath("Background")
+player = NodePath("Player")
+ground = NodePath("Ground")
 
 [node name="Background" type="Node2D" parent="." unique_id=396385676]
 
@@ -415,5 +418,11 @@ offset_top = -98.0
 offset_right = 2064.0
 offset_bottom = 50.0
 color = Color(0, 1, 0.45129466, 1)
+
+[node name="Measuring" type="ColorRect" parent="." unique_id=99450948]
+offset_left = -74.0
+offset_top = -159.0
+offset_right = 2151.0
+offset_bottom = -154.0
 
 [connection signal="body_entered" from="Background/DuplicateTrigger" to="." method="_on_duplicate_trigger_body_entered"]

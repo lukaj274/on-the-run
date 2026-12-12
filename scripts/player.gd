@@ -15,6 +15,6 @@ func _physics_process(delta: float) -> void:
 		velocity.y = JUMP_VELOCITY
 	
 	# Move
-	velocity += transform.x * SPEED * delta
+	velocity.x += SPEED * delta
 
 	move_and_slide()
