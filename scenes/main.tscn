@@ -366,6 +366,9 @@ sources/3 = SubResource("TileSetAtlasSource_smehm")
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_tefeu"]
 normal = Vector2(-1, 0)
 
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_o6xl0"]
+normal = Vector2(1, 0)
+
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_jjgbg"]
 distance = 27.0
 
@@ -403,6 +406,12 @@ collision_mask = 3
 position = Vector2(-317, -443)
 anchor_mode = 0
 
+[node name="DeleteTrigger" type="Area2D" parent="Player" unique_id=2084354947]
+position = Vector2(-1397, -443)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/DeleteTrigger" unique_id=779211234]
+shape = SubResource("WorldBoundaryShape2D_o6xl0")
+
 [node name="Ground" type="StaticBody2D" parent="." unique_id=410245477]
 position = Vector2(87, 601)
 collision_layer = 10
@@ -426,3 +435,4 @@ offset_right = 2151.0
 offset_bottom = -154.0
 
 [connection signal="body_entered" from="Background/DuplicateTrigger" to="." method="_on_duplicate_trigger_body_entered"]
+[connection signal="area_entered" from="Player/DeleteTrigger" to="." method="_on_delete_trigger_area_entered"]

@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 
-const SPEED = 300.0
+const SPEED = 1000.0
 const JUMP_VELOCITY = -400.0
 
 
@@ -15,6 +15,6 @@ func _physics_process(delta: float) -> void:
 		velocity.y = JUMP_VELOCITY
 	
 	# Move
-	velocity.x += SPEED * delta
+	position += Vector2(SPEED * delta, 0)
 
 	move_and_slide()
