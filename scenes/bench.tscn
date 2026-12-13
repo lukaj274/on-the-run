@@ -2,12 +2,14 @@
 
 [ext_resource type="Texture2D" uid="uid://b54rdvxs5r1rp" path="res://assets/cozy-town-free/sprites/props/4x/bench-wood-down.png" id="1_3vt41"]
 [ext_resource type="Script" uid="uid://owyy666ourar" path="res://scripts/bench.gd" id="1_ed6ib"]
+[ext_resource type="AudioStream" uid="uid://25v3ppmkpkod" path="res://assets/sfx/ogg/09_hazard/plat_spike_01.ogg" id="3_jrdih"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ed6ib"]
 size = Vector2(124, 60)
 
-[node name="Bench" type="Area2D" unique_id=1618197641]
+[node name="Bench" type="Area2D" unique_id=1618197641 node_paths=PackedStringArray("sound_effects")]
 script = ExtResource("1_ed6ib")
+sound_effects = NodePath("AudioStreamPlayer2D")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1414500258]
 texture_filter = 1
@@ -16,3 +18,8 @@ texture = ExtResource("1_3vt41")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1175060712]
 position = Vector2(-2, 2)
 shape = SubResource("RectangleShape2D_ed6ib")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=895314952]
+stream = ExtResource("3_jrdih")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
