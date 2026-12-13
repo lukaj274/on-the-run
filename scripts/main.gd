@@ -40,3 +40,8 @@ func _on_spawn_timer_timeout() -> void:
 	new_obstacle.position = Vector2(spawn, 484)
 	add_child(new_obstacle)
 	timer.wait_time = (randf_range(0.33, 1.25))
+
+
+func _on_player_ready_for_end() -> void:
+	IsGameOver.is_game_over = false
+	get_tree().reload_current_scene()

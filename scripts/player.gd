@@ -1,16 +1,19 @@
 extends CharacterBody2D
 
 @export var sound_effects:AudioStreamPlayer2D
+@export var music:AudioStreamPlayer2D
 
 const SPEED = 1000.0
 const JUMP_VELOCITY = -600
 
 var jump_count = 0
 var max_jumps = 2
+var has_started = false
 
+signal ready_for_end
 
 func _physics_process(delta: float) -> void:
-	if !IsGameOver.is_game_over:
+	if !IsGameOver.is_game_over and has_started:
 		velocity.x = SPEED
 
 		# Add the gravity.
@@ -30,4 +33,13 @@ func _physics_process(delta: float) -> void:
 
 func _process(delta: float) -> void:
 	if IsGameOver.is_game_over:
+		$AnimatedSprite2D.pause()
 		velocity = Vector2.ZERO
+		music.stop()
+		ready_for_end.emit()
+	
+	if Input.is_action_just_pressed("start"):
+		has_started = true
+
+func _ready() -> void:
+	music.play()
