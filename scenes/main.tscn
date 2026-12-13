@@ -377,7 +377,12 @@ distance = 27.0
 font_size = 64
 font_color = Color(0, 0, 0, 1)
 
-[node name="Main" type="Node2D" unique_id=423072156 node_paths=PackedStringArray("original", "player", "ground", "timer", "camera")]
+[sub_resource type="LabelSettings" id="LabelSettings_tipki"]
+font_size = 32
+font_color = Color(0, 0, 0, 1)
+
+[node name="Main" type="Node2D" unique_id=423072156 node_paths=PackedStringArray("original", "player", "ground", "timer", "camera", "stopwatch", "score_text")]
+top_level = true
 script = ExtResource("1_o6xl0")
 original = NodePath("Background")
 player = NodePath("Player")
@@ -385,6 +390,8 @@ ground = NodePath("Ground")
 obstacles = Array[PackedScene]([ExtResource("8_tipki")])
 timer = NodePath("SpawnTimer")
 camera = NodePath("Camera")
+stopwatch = NodePath("Timer")
+score_text = NodePath("Camera/ScoreText")
 
 [node name="Background" type="Node2D" parent="." unique_id=396385676]
 
@@ -439,31 +446,46 @@ offset_right = 2151.0
 offset_bottom = -154.0
 
 [node name="SpawnTimer" type="Timer" parent="." unique_id=634297934]
-autostart = true
-
-[node name="Camera" type="Camera2D" parent="." unique_id=1625510205]
-offset = Vector2(150, -100)
-anchor_mode = 0
 
 [node name="UI" type="Control" parent="." unique_id=885048249]
 layout_mode = 3
 anchors_preset = 0
-offset_right = 1152.0
-offset_bottom = 648.0
+offset_left = 174.0
+offset_top = 43.0
+offset_right = 1326.0
+offset_bottom = 691.0
 
 [node name="Label" type="Label" parent="UI" unique_id=1321261382]
 layout_mode = 0
-offset_left = 314.0
-offset_top = -28.0
-offset_right = 1081.0
-offset_bottom = 60.0
+offset_left = 162.0
+offset_top = -73.0
+offset_right = 929.0
+offset_bottom = 15.0
 text = "Press \"Enter\" to start"
 label_settings = SubResource("LabelSettings_qlg0r")
 horizontal_alignment = 1
 vertical_alignment = 1
 uppercase = true
 
+[node name="Timer" type="Timer" parent="." unique_id=118577211]
+wait_time = 0.1
+
+[node name="Camera" type="Camera2D" parent="." unique_id=1625510205]
+offset = Vector2(150, -100)
+anchor_mode = 0
+
+[node name="ScoreText" type="Label" parent="Camera" unique_id=1294902281]
+offset_left = 191.0
+offset_top = 456.0
+offset_right = 1282.0
+offset_bottom = 501.0
+text = "0"
+label_settings = SubResource("LabelSettings_tipki")
+horizontal_alignment = 2
+
 [connection signal="body_entered" from="Background/DuplicateTrigger" to="." method="_on_duplicate_trigger_body_entered"]
 [connection signal="ready_for_end" from="Player" to="." method="_on_player_ready_for_end"]
+[connection signal="ready_for_start" from="Player" to="." method="_on_player_ready_for_start"]
 [connection signal="area_entered" from="Player/DeleteTrigger" to="." method="_on_delete_trigger_area_entered"]
 [connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

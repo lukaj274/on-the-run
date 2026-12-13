@@ -11,6 +11,7 @@ var max_jumps = 2
 var has_started = false
 
 signal ready_for_end
+signal ready_for_start
 
 func _physics_process(delta: float) -> void:
 	if !IsGameOver.is_game_over and has_started:
@@ -40,6 +41,7 @@ func _process(delta: float) -> void:
 	
 	if Input.is_action_just_pressed("start"):
 		has_started = true
+		ready_for_start.emit()
 
 func _ready() -> void:
 	music.play()
